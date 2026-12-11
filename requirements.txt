@@ -1,0 +1,33 @@
+# requirements.txt for "Python API Development - Comprehensive Course" (FastAPI, ~Oct 2021 stack)
+# Use with PYTHON 3.9 ONLY (the video uses 3.9.6 / 3.9.7).
+# Replaces his `pip install fastapi[all]` with the exact packages the course uses.
+
+# --- Core (Sections 2-3) ---
+fastapi==0.70.0            # last-era FastAPI that pins starlette 0.16 + Pydantic v1
+uvicorn==0.15.0
+pydantic==1.8.2            # v1: .dict(), orm_mode, class Config, BaseSettings, conint
+email-validator==1.3.1     # for EmailStr (Section 7)
+python-multipart==0.0.5    # OAuth2PasswordRequestForm / form data login (Section 8)
+python-dotenv==0.19.2      # BaseSettings reads the .env file (Section 9)
+
+# --- Database (Sections 4-6, 9-11) ---
+psycopg2-binary==2.9.9     # raw SQL section + SQLAlchemy driver
+SQLAlchemy==1.4.23         # he states 1.4.23 at 4:36:47
+alembic==1.7.4             # migrations (Section 11)
+greenlet==1.1.2
+
+# --- Auth (Section 8) ---
+passlib==1.7.4
+bcrypt==4.0.1              # newer bcrypt (4.1+) breaks passlib
+python-jose[cryptography]==3.3.0
+
+# --- Deployment (Section 14) ---
+gunicorn==21.2.0          # 20.1.0 crashes on new setuptools (pkg_resources removed)
+
+# --- Testing (Section 16) ---
+pytest==6.2.5
+requests==2.31.0           # old Starlette TestClient is built on requests
+urllib3==1.26.20           # keeps requests happy on all OS/SSL setups
+
+# --- Safety pins for transitive deps ---
+websockets==10.4           # avoids old-uvicorn / new-websockets import errors
